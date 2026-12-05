@@ -7,9 +7,9 @@ import net.minecraft.client.OptionInstance;
 import net.minecraft.client.Options;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.ContainerObjectSelectionList.Entry;
+import net.minecraft.client.gui.components.ScaledWidgetSprites;
 import net.minecraft.client.gui.components.SpriteIconButton;
 import net.minecraft.client.gui.components.Tooltip;
-import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.sounds.SoundEngine;
@@ -153,14 +153,11 @@ public class VolumeEntry extends Entry<VolumeEntry>
 	@Override
 	public void extractContent(
 		final GuiGraphicsExtractor context,
-		final int mouseX,
-		final int mouseY,
-		final boolean hovered,
-		final float tickDelta)
+		final boolean hovered)
 	{
-		this.sliderVolume.extractRenderState(context, mouseX, mouseY, tickDelta);
-		this.btnTogglePlaySound.extractRenderState(context, mouseX, mouseY, tickDelta);
-		this.btnReset.extractRenderState(context, mouseX, mouseY, tickDelta);
+		this.sliderVolume.extractRenderState(context);
+		this.btnTogglePlaySound.extractRenderState(context);
+		this.btnReset.extractRenderState(context);
 	}
 	
 	@Override
@@ -193,24 +190,23 @@ public class VolumeEntry extends Entry<VolumeEntry>
 		});
 	}
 	
-	static class TogglePlayButtonIcon extends SpriteIconButton.CenteredIcon
+	static class TogglePlayButtonIcon extends SpriteIconButton
 	{
 		static final Component TOGGLE_SOUND_COMPONENT = Component.literal("Toggle sound");
 		
 		TogglePlayButtonIcon(final OnPress onPress)
 		{
 			super(
+				0,
+				0,
 				BUTTON_SIZE,
 				BUTTON_SIZE,
 				TOGGLE_SOUND_COMPONENT,
-				16,
-				16,
-				0,
-				0,
-				new WidgetSprites(SPEAKER_ICON_TEXTURE),
+				new ScaledWidgetSprites(SPEAKER_ICON_TEXTURE, 16),
+				DisplayState.ICON_ONLY,
 				onPress,
-				TOGGLE_SOUND_COMPONENT,
 				null,
+				DEFAULT_NARRATION,
 				false);
 		}
 		
