@@ -74,7 +74,7 @@ public class OptionsSoundManager implements AutoCloseable
 			1.0f, // Pitch
 			RandomSource.create(),
 			player.getX(), player.getY(), player.getZ())
-			: SimpleSoundInstance.forUI(soundEvent, 1.0f, volume);
+			: SimpleSoundInstance.forPreview(soundEvent, SoundSource.MASTER, volume);
 		
 		this.soundManager.play(soundInstance);
 		return soundInstance;
